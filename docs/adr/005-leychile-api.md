@@ -1,4 +1,5 @@
 # ADR-005: Uso de la API de LeyChile con key propia
+Estado: la ingesta actual descarga el XML público de la BCN sin API key; el uso de la API con key no está implementado.
 
 ## Contexto
 El proyecto ingiere normativa chilena de la Biblioteca del Congreso Nacional (BCN) para responder consultas con citas verificables. La BCN ofrece una API oficial con autenticación por clave.

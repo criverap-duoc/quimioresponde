@@ -14,7 +14,7 @@ Asistente técnico referencial de seguridad en laboratorios químicos para Chile
 
 Web (Vercel) → SSE/JSON → API FastAPI (Render)
   ├── Retrieval híbrida: pgvector + tsvector español + RRF
-  ├── LLMClient: Gemini principal / DeepSeek respaldo + circuit breaker
+  ├── LLMClient: Gemini principal / DeepSeek respaldo + circuit breaker (planificado, Fase 3; no implementado)
   ├── Motor reglas compatibilidad (YAML determinista)
   ├── Herramientas cerradas: search_regulation, get_chemical_info, get_inventory, check_storage_compatibility
   └── Agente LangGraph acotado (máx. pasos)
