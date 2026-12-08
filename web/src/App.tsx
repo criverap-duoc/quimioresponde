@@ -5,8 +5,10 @@ import { ChatMessages, type Message } from "./components/ChatMessages";
 import { ColdStartSkeleton } from "./components/ColdStartSkeleton";
 import { EmptyState } from "./components/EmptyState";
 import { Footer } from "./components/Footer";
+import { WelcomeModal } from "./components/WelcomeModal";
 import { streamChat, type ProblemDetail } from "./lib/api";
 import { classifyAnswer } from "./lib/evidence";
+import { hasSeenWelcome, markWelcomeSeen } from "./lib/session";
 
 type Status = "idle" | "streaming" | "error";
 
@@ -15,6 +17,7 @@ export default function App() {
   const [draft, setDraft] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [problem, setProblem] = useState<ProblemDetail | null>(null);
+  const [welcomeOpen, setWelcomeOpen] = useState(() => !hasSeenWelcome());
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -25,6 +28,11 @@ export default function App() {
       cancel();
     };
   }, []);
+
+  function closeWelcome() {
+    markWelcomeSeen();
+    setWelcomeOpen(false);
+  }
 
   function updateAssistant(patch: (message: Message) => Message) {
     setMessages((current) => {
@@ -115,6 +123,7 @@ export default function App() {
         />
       </main>
       <Footer />
+      <WelcomeModal open={welcomeOpen} onClose={closeWelcome} />
     </div>
   );
 }
